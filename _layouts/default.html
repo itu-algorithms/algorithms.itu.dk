@@ -1,6 +1,26 @@
----
-theme :
-  name : bootstrap-3
----
-{% include JB/setup %}
-{% include themes/bootstrap-3/default.html %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} — IT University of Copenhagen</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% if page.font == 'montserrat' %}
+  <link rel="preload" href="{{ '/assets/fonts/Montserrat-VariableFont_wght.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/montserrat.css' | relative_url }}">
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="container">
+    {% unless page.url == '/' %}<a class="back-link" href="{{ '/' | relative_url }}">← Algorithms</a>{% endunless %}
+    <header class="page-header">
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.tagline %}<p class="tagline">{{ page.tagline }}</p>{% endif %}
+    </header>
+    {{ content }}
+  </main>
+</body>
+</html>

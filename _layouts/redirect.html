@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }}</title>
+  <meta http-equiv="refresh" content="0; url={{ site.data.links[page.destination] | escape }}">
+  <link rel="canonical" href="{{ site.data.links[page.destination] | escape }}">
+</head>
+<body>
+  <p>Redirecting to <a href="{{ site.data.links[page.destination] | escape }}">{{ page.title | escape }}</a>.{% if page.destination == 'projects' %} An ITU account is required.{% endif %}</p>
+</body>
+</html>

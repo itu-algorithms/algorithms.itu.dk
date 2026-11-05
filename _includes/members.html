@@ -1,0 +1,11 @@
+{% assign members = include.members | sort_natural: 'last' %}
+<ul class="members">
+  {% for member in members %}
+  <li>
+    {% if member.url %}<a class="member-card" href="{{ member.url | escape }}">{% else %}<div class="member-card">{% endif %}
+      <span class="member-name">{{ member.first | strip | escape }} {{ member.last | escape }}</span>
+      {% if member.position or member.ended %}<span class="member-detail">{{ member.position | escape }}{% if member.ended %}{% if member.position %} · {% endif %}until {{ member.ended | escape }}{% endif %}</span>{% endif %}
+    {% if member.url %}</a>{% else %}</div>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

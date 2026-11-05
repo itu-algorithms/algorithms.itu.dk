@@ -2,67 +2,45 @@
 
 The [live version](https://algorithms.itu.dk/) is visible to the world.
 
-## Usage
+## Local development
 
-Simple updates (such as a news item or event) can be done by adding single text files in Markdown format to the git repository.
-(If you want to do more serious modifications to the blog, it’s probably a good idea to clone the repo, make local changes, add them, commit, and push.)
+Use Ruby 3.3 or later and Bundler:
 
-### Adding posts and events
+```sh
+bundle install
+bundle exec jekyll serve
+```
 
-Every event and news item is a separate text file in the `_posts` folder.
-The file name starts with the date of hte news item of event, as `YYYY-MM-DD-whatever.md`, for instance `2015-02-22-talk-by-turing.md`.
-Each text file must begin with a title between two lines of three dashes.
-A minimal news item looks like this:
+Open <http://127.0.0.1:4000/>. Restart Jekyll after editing `_config.yml`.
+To check a production build, run `JEKYLL_ENV=production bundle exec jekyll build`.
 
-    ---
-    title: New group language policy
-    ---
-    The group has adapted German as the default language for talks
-    and social interaction.
+## Structure
 
-Posts are in Markdown format, so you can do something like this:
+- `index.html` contains the group homepage.
+- `_layouts/default.html` contains the document structure, metadata, and page heading.
+- `_layouts/redirect.html` serves the seminar and student-project redirects.
+- `assets/style.css` handles typography and responsive layout, without Bootstrap or jQuery.
+- `font: montserrat` in page front matter loads `assets/montserrat.css`, matching ITU's `--Montserrat` stack. The variable WOFF2 fonts in `assets/fonts/` are copied from `https://itu.dk/fonts/` and distributed under the included SIL Open Font License.
+- `_includes/members.html` renders both member lists from `_data/members.yml` and `_data/previous-members.yml`.
+- `_data/links.yml` holds the seminar and student-project destinations used by both the homepage and redirects.
+- `manuscripts/` contains manuscript files and its existing landing page.
+- `url` and `baseurl` in `_config.yml` control production URLs. Internal links use `relative_url`; canonical and sitemap URLs use `absolute_url`.
 
-    ---
-    title: New group language policy
-    ---
-    The group has adapted *German* as the default language for talks
-    and informal interaction.
+Generated `_site` directories are ignored. The `github-pages` dependency is retained for compatibility with GitHub Pages builds.
 
+## Adding pages
 
-Mathjax is activated in all posts, so you can do something like this:
+Create an HTML or Markdown file with front matter:
 
-    ---
-    title: Group abandons circle constant
-    ---
-    As a matter of group policy, the algorithm group will henceforth
-    use the circle constant \\(\tau\\) instead of \\(pi\\).
-    For instance, \\(A = \pi r^2\\) will be given as
-    \\( A = \frac{1}{2} \tau r^2\\).
+```yaml
+---
+layout: default
+title: Page title
+---
+```
 
-(The Markdown preprocessor and Mathjax interact in funky and ill-defined ways. There’s not much one can do about that other than trying various backslashes to escape backslashes and underscore.)
-
-A post that is not a news item needs to be categorised as an event.
-Posts may have speaker, place, and time fields set in the frontmatter.
-A typical event looks like this:
-
-    ---
-    title: Approximate Range Emptiness in Constant Time and Optimal Space
-    category: events
-    time: 11–12
-    place: 3A11
-    speaker: Rasmus Pagh
-    ---
-    Joint work with Mayank Goswami, Allan Grønlund, and Kasper Green Larsen
-
-    Presented at SODA 2015
-
-    Abstract: This paper studies the ε-approximate range emptiness problem, where the task is to represent a set S of n points from \\(\\{0, \ldots , U − 1\\}\\)
-    and answer emptiness queries of the form “ \\([a; b] \cap S\neq \emptyset ?\\) ”
-
-### Members
-
-The database of group members is another text file in YML format at `_data/members.yml`.
+The optional `bundle exec rake page name=about.md` command creates a page without overwriting an existing file. `bundle exec rake preview` starts the development server.
 
 ## License
 
-[MIT](http://opensource.org/licenses/MIT)
+[MIT](https://opensource.org/licenses/MIT)
