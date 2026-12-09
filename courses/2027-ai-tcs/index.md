@@ -53,7 +53,7 @@ From about week 3, each Friday is expected to roughly follow the same plan:
 | Date | Programme |
 |------|-----------|
 | 5 February | 13:00 Marco Carbone: Introduction to Lean<br>14:00 Lean exercises<br>15:15 Thore Husfeldt: *Detecting even directed cycles in RP*, based on [Chen et al., arXiv:2609.12021](https://arxiv.org/abs/2609.12021) |
-| 12 February | TBA |
+| 12 February | 13:00 Marco Carbone: More Lean<br>14:00 Thore Husfeldt: *Wir wissen!* The formalist project from Leibniz to Lean<br>15:15 TBA |
 | 19 February | TBA |
 | 26 February | TBA |
 | 5 March | TBA |
