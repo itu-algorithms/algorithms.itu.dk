@@ -46,6 +46,13 @@ address { font-style: normal; }
 .site-footer address { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: .875rem; color: #58636c; }
 .back-link { display: inline-block; margin-bottom: 28px; }
 img { max-width: 100%; height: auto; }
+.portrait { float: right; width: 220px; margin: 4px 0 16px 32px; }
+.portrait figcaption { font-size: .85rem; line-height: 1.4; color: #4a5a66; margin-top: 8px; }
+table { border-collapse: collapse; margin: 8px 0 32px; font-variant-numeric: tabular-nums; border-top: 2px solid #15232d; border-bottom: 2px solid #15232d; }
+thead th { border-bottom: 1px solid #15232d; font-weight: 600; color: #15232d; text-align: left; }
+th, td { padding: 8px 20px 8px 0; vertical-align: top; }
+th:first-child, td:first-child { padding-left: 12px; white-space: nowrap; }
+tbody tr:nth-child(odd) { background: #f0f6fa; }
 pre { overflow-x: auto; padding: 16px; background: #f3f5f6; }
 code { font-size: .9em; }
 .skip-link { position: absolute; left: 16px; top: -100px; padding: 8px 12px; background: white; }
@@ -56,6 +63,7 @@ code { font-size: .9em; }
 @media (max-width: 760px) {
   .container { padding: 32px 20px 48px; }
   .opportunities { grid-template-columns: 1fr; gap: 28px; }
+  .portrait { float: none; margin: 0 auto 24px; }
 }
 @media (max-width: 480px) {
   .members { grid-template-columns: 1fr; }
