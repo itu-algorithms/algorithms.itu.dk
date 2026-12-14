@@ -32,7 +32,7 @@ The course has three strands.
 - **Lecturers:** [Thore Husfeldt](https://thorehusfeldt.com) and Marco Carbone, IT University of Copenhagen
 - **ECTS:** 5
 - **Who:** PhD students in theoretical computer science and related areas, throughout the Øresund region and beyond
-- **Sign-up:** TBA. Deadline 15 January 2027.
+- **Sign-up:** <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=timivgh6hkC0THH1f3Fr2zUZc7HEW81Budy_BOabXxpUQVBHOVlTQVk0VUVZM0xVMk4wOTNWUFdQWi4u">[Register here]</a>. Deadline 15 January 2027.
 
 ## Programme
 
